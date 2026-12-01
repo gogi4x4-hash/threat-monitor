@@ -1,0 +1,155 @@
+{
+  "generated": "2026-12-01 10:35:19",
+  "sources": [
+    "logs/suricata_events.json (Suricata)",
+    "API NVD (CVSS)",
+    "API AlienVault OTX (репутация IP)"
+  ],
+  "thresholds": {
+    "cvss_high": 7.0,
+    "beacon_min_queries": 5
+  },
+  "cvss_scores": {
+    "CVE-2021-44228": 10.0,
+    "CVE-2017-5689": 9.8,
+    "CVE-2012-1670": 5.0,
+    "CVE-2018-15473": 5.3,
+    "CVE-2017-0144": 8.8,
+    "CVE-2020-0688": 8.8,
+    "CVE-2021-34527": 8.8,
+    "CVE-2023-23397": 9.8
+  },
+  "threats": [
+    {
+      "type": "vulnerability",
+      "cve": "CVE-2021-44228",
+      "cvss": 10.0,
+      "src_ip": "10.66.2.14",
+      "dest_ip": "192.168.1.20",
+      "signature": "ET EXPLOIT Apache Log4j JNDI Lookup Inbound (CVE-2021-44228)",
+      "timestamp": "2026-11-28T22:02:55.000000+0300"
+    },
+    {
+      "type": "vulnerability",
+      "cve": "CVE-2021-44228",
+      "cvss": 10.0,
+      "src_ip": "10.66.2.14",
+      "dest_ip": "192.168.1.20",
+      "signature": "ET EXPLOIT Apache Log4j JNDI Lookup Inbound (CVE-2021-44228)",
+      "timestamp": "2026-11-28T22:03:31.000000+0300"
+    },
+    {
+      "type": "vulnerability",
+      "cve": "CVE-2017-5689",
+      "cvss": 9.8,
+      "src_ip": "45.146.165.99",
+      "dest_ip": "192.168.1.15",
+      "signature": "ET WEB_SERVER SQL Injection Keyword UNION SELECT",
+      "timestamp": "2026-11-28T22:04:02.000000+0300"
+    },
+    {
+      "type": "vulnerability",
+      "cve": "CVE-2017-0144",
+      "cvss": 8.8,
+      "src_ip": "185.220.101.34",
+      "dest_ip": "192.168.1.77",
+      "signature": "ET MALWARE Win32 Emotet Command Check In",
+      "timestamp": "2026-11-28T22:05:44.000000+0300"
+    },
+    {
+      "type": "vulnerability",
+      "cve": "CVE-2020-0688",
+      "cvss": 8.8,
+      "src_ip": "91.219.236.17",
+      "dest_ip": "192.168.1.88",
+      "signature": "ET TROJAN Possible Cobalt Strike Beacon",
+      "timestamp": "2026-11-28T22:06:10.000000+0300"
+    },
+    {
+      "type": "vulnerability",
+      "cve": "CVE-2021-34527",
+      "cvss": 8.8,
+      "src_ip": "91.219.236.17",
+      "dest_ip": "192.168.1.88",
+      "signature": "ET POLICY DNS Query to Cloudflare",
+      "timestamp": "2026-11-28T22:06:35.000000+0300"
+    },
+    {
+      "type": "vulnerability",
+      "cve": "CVE-2023-23397",
+      "cvss": 9.8,
+      "src_ip": "10.66.2.14",
+      "dest_ip": "192.168.1.20",
+      "signature": "ET WEB_CLIENT Possible XSS Onload Attribute",
+      "timestamp": "2026-11-28T22:07:01.000000+0300"
+    },
+    {
+      "type": "dns_beaconing",
+      "src_ip": "192.168.1.88",
+      "query_name": "c2.maliciousdomain.com",
+      "queries": 11
+    },
+    {
+      "type": "siem_suspicious",
+      "src_ip": "192.168.1.77",
+      "events": 7,
+      "domains": [
+        "ajd92jd9d.com",
+        "iu7bn3ma.net",
+        "lw2q0jhx.com",
+        "p0vwe84d.org",
+        "qz8vd1we.org",
+        "ty4sx9rk.com",
+        "xk3m9pq.net"
+      ]
+    },
+    {
+      "type": "siem_suspicious",
+      "src_ip": "192.168.1.88",
+      "events": 11,
+      "domains": [
+        "c2.maliciousdomain.com"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "action": "block",
+      "ip": "185.220.101.34",
+      "via": "otx_pulses"
+    },
+    {
+      "action": "block",
+      "ip": "45.146.165.99",
+      "via": "cvss"
+    },
+    {
+      "action": "block",
+      "ip": "91.219.236.17",
+      "via": "cvss"
+    }
+  ],
+  "top_5_ip_events": [
+    {
+      "ip": "192.168.1.88",
+      "events": 11
+    },
+    {
+      "ip": "192.168.1.77",
+      "events": 7
+    },
+    {
+      "ip": "10.66.2.14",
+      "events": 4
+    },
+    {
+      "ip": "192.168.1.50",
+      "events": 3
+    },
+    {
+      "ip": "45.146.165.99",
+      "events": 3
+    }
+  ],
+  "seaborn_style": true
+}
